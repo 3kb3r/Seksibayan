@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "UserPersona": {
+      "title": "UserPersona",
+      "description": "Personal AI identity, coding preferences, voice settings, and persistent memory notes for a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID."
+        },
+        "aiName": {
+          "type": "string",
+          "description": "Custom display name for the user's personal AI."
+        },
+        "personaStyle": {
+          "type": "string",
+          "description": "Custom personality and coding style system instructions."
+        },
+        "preferredLanguages": {
+          "type": "array",
+          "description": "Primary programming languages prioritized by the AI."
+        },
+        "responseLanguage": {
+          "type": "string",
+          "description": "Language style for AI explanations."
+        },
+        "autoSpeakReplies": {
+          "type": "boolean",
+          "description": "Whether AI replies are automatically spoken via TTS."
+        },
+        "preferredModelTier": {
+          "type": "string",
+          "enum": ["BALANCED", "DEEP"],
+          "description": "Selected Gemini reasoning tier."
+        },
+        "memoryNotes": {
+          "type": "array",
+          "description": "Personal rules and preferences remembered across sessions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "aiName",
+        "personaStyle",
+        "preferredLanguages",
+        "responseLanguage",
+        "autoSpeakReplies",
+        "preferredModelTier",
+        "memoryNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectProfile": {
+      "title": "ProjectProfile",
+      "description": "User project context profile linking detected stack and custom coding rules.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Project display name."
+        },
+        "detectedStack": {
+          "type": "string",
+          "description": "Detected languages and frameworks in the project."
+        },
+        "customRules": {
+          "type": "string",
+          "description": "User-authored architecture and coding conventions for this project."
+        },
+        "pinnedPaths": {
+          "type": "array",
+          "description": "Relative file paths pinned into AI context."
+        },
+        "fileCount": {
+          "type": "integer",
+          "description": "Number of indexed code files in the project."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "detectedStack",
+        "customRules",
+        "pinnedPaths",
+        "fileCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Conversation thread between the user and their personal AI.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Session title."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Optional linked project ID or empty string."
+        },
+        "lastPreview": {
+          "type": "string",
+          "description": "Short preview of the latest message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "projectId",
+        "lastPreview",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message record with optional attached file names and structured AI action cards.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Message author role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content."
+        },
+        "attachedFileNames": {
+          "type": "array",
+          "description": "Names of code files or images attached to this message."
+        },
+        "actions": {
+          "type": "array",
+          "description": "Proposed file or device action cards with execution status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "text",
+        "attachedFileNames",
+        "actions",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPersona" },
+      "description": "Stores each user's custom AI persona and persistent memory."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectProfile" },
+      "description": "Stores user-scoped project adaptation profiles."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Stores user-scoped AI chat sessions."
+    },
+    "/users/{userId}/sessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Stores individual chat messages and proposed actions inside a session."
+    }
+  }
+}

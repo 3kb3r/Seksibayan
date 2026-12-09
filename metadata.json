@@ -1,0 +1,8 @@
+{
+  "name": "KodaAI",
+  "description": "Şəxsi süni intellekt kodlaşdırma və telefon köməkçisi (bütün dillər, layihəyə uyğunlaşma, səsli söhbət və təhlükəsiz fayl/cihaz əməliyyatları)",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
